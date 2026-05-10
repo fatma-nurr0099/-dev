@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sayı Sıralama ve Seçme</title>
+    <style>
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff200 0%, #ff0000 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            color: #333;
+        }
+
+        
+        .controls { 
+            margin-bottom: 30px; 
+            background: rgba(255, 255, 255, 0.2); 
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        button { 
+            padding: 12px 25px; 
+            cursor: pointer; 
+            border: none;
+            border-radius: 8px;
+            background-color: #fff;
+            font-weight: bold;
+            color: #ff0000;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            background-color: #f0f0f0;
+        }
+
+        button:disabled { 
+            cursor: not-allowed; 
+            opacity: 0.5; 
+        }
+
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(10, 45px); 
+            gap: 12px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9); 
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        
+        span {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            border: 1.5px solid #eee;
+            text-align: center;
+            line-height: 45px;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background-color: white;
+            font-weight: 500;
+        }
+
+        
+        .secili {
+            color: white;
+            font-weight: bold;
+            border-color: #ff4757;
+            background-color: #ff4757 !important; /* Canlı kırmızı */
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+            z-index: 10;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button id="btnSirala">Sıralamayı Başlat</button>
+        <button id="btnRastgele" disabled>Rastgele Sayı Seç</button>
+    </div>
+
+    <div id="sayiPaneli" class="container"></div>
+
+    <script>
+        const btnSirala = document.getElementById('btnSirala');
+        const btnRastgele = document.getElementById('btnRastgele');
+        const sayiPaneli = document.getElementById('sayiPaneli');
+        
+        let sayilarListesi = [];
+
+        btnSirala.addEventListener('click', () => {
+            sayiPaneli.innerHTML = ""; 
+            sayilarListesi = []; 
+            
+            for (let i = 1; i <= 99; i++) {
+                const span = document.createElement('span');
+                span.textContent = i;
+                span.id = "sayi-" + i;
+                sayiPaneli.appendChild(span);
+                sayilarListesi.push(i);
+            }
+
+            btnSirala.disabled = true;
+            btnRastgele.disabled = false;
+        });
+
+        btnRastgele.addEventListener('click', () => {
+            if (sayilarListesi.length === 0) {
+                alert("Tüm sayılar bitti!");
+                btnRastgele.disabled = true;
+                return;
+            }
+
+            const rastgeleIndex = Math.floor(Math.random() * sayilarListesi.length);
+            const secilenSayi = sayilarListesi[rastgeleIndex];
+
+            const hedefSpan = document.getElementById("sayi-" + secilenSayi);
+            hedefSpan.classList.add('secili');
+
+            sayilarListesi.splice(rastgeleIndex, 1);
+        });
+    </script>
+
+</body>
+</html>
